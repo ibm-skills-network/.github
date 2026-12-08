@@ -1,5 +1,5 @@
-<!-- Every pull request needs a Jira ticket. Put the key on the line below, e.g. SKILLS-131777. -->
-Jira: SKILLS-
+<!-- Every pull request needs a Jira ticket. Put the key on the line below, e.g. SKILLSDEV-123. -->
+Jira: SKILLSDEV-
 
 ## Notes for Reviewer
 
