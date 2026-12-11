@@ -53,9 +53,9 @@ jobs:
         if: steps.scope.outputs.exempt == 'false'
         env:
           BODY: ${{ github.event.pull_request.body }}
-          JIRA_CLOUD_URL: ${{ vars.JIRA_CLOUD_URL }}
-          JIRA_CLOUD_EMAIL: ${{ vars.JIRA_CLOUD_EMAIL }}
-          JIRA_CLOUD_API_TOKEN: ${{ secrets.JIRA_CLOUD_API_TOKEN }}
+          JIRA_CLOUD_URL: ${{ vars.JIRA_HOST }}
+          JIRA_CLOUD_EMAIL: ${{ vars.JIRA_AUTH_EMAIL }}
+          JIRA_CLOUD_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
         run: |
           set -euo pipefail
           # Strip HTML comments first because PR templates may hide example keys in them.
@@ -85,7 +85,7 @@ jobs:
           echo "Found in the description: $keys"
 
           if [ -z "$JIRA_CLOUD_URL" ] || [ -z "$JIRA_CLOUD_EMAIL" ] || [ -z "$JIRA_CLOUD_API_TOKEN" ]; then
-            echo "::error::The JIRA_CLOUD_URL or JIRA_CLOUD_EMAIL variable, or the JIRA_CLOUD_API_TOKEN secret, is not visible to $REPO. Widen their visibility in the organization settings."
+            echo "::error::The JIRA_HOST or JIRA_AUTH_EMAIL variable, or the JIRA_API_TOKEN secret, is not visible to $REPO. Widen their visibility in the organization settings."
             exit 1
           fi
 
@@ -186,9 +186,9 @@ jobs:
         env:
           VERIFIED: ${{ steps.ticket.outputs.verified }}
           TITLE: ${{ github.event.pull_request.title }}
-          JIRA_CLOUD_URL: ${{ vars.JIRA_CLOUD_URL }}
-          JIRA_CLOUD_EMAIL: ${{ vars.JIRA_CLOUD_EMAIL }}
-          JIRA_CLOUD_API_TOKEN: ${{ secrets.JIRA_CLOUD_API_TOKEN }}
+          JIRA_CLOUD_URL: ${{ vars.JIRA_HOST }}
+          JIRA_CLOUD_EMAIL: ${{ vars.JIRA_AUTH_EMAIL }}
+          JIRA_CLOUD_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
         run: |
           set -euo pipefail
           # Remote links upsert on globalId, so firing this on every push is ok,
